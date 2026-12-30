@@ -97,6 +97,24 @@ public sealed class LocalServerTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Update_waits_for_the_window_and_the_whole_batch()
+    {
+        Assert.False(_server.IsBusy);
+        var busyDuringWindow = false;
+        _user = (_, _) => { busyDuringWindow = _server.IsBusy; return Task.FromResult<Approval?>(new(_certificate)); };
+        var id = await Open(documents: 2);
+        Assert.True(busyDuringWindow);
+        await Sign(id);
+        Assert.True(_server.IsBusy);
+        await Sign(id);
+        Assert.False(_server.IsBusy);
+
+        await Open();
+        _clock.Now += LocalServer.SessionLifetime;
+        Assert.False(_server.IsBusy);
+    }
+
+    [Fact]
     public async Task Confirmed_batch_gives_one_signature_per_document()
     {
         var id = await Open(documents: 2);

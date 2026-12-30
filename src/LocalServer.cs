@@ -66,6 +66,9 @@ public sealed class LocalServer(Approve approve, Func<string, bool> isBlocked, T
     private WebApplication? _app;
 
     public int Port { get; private set; }
+    /// <summary>A confirmation window is open or a batch is being signed.</summary>
+    public bool IsBusy => _window.CurrentCount == 0
+        || _sessions.Values.Any(s => !s.Approval.Ended && !s.IsExpired(_clock.GetUtcNow()));
     internal ICollection<string> Addresses => _app!.Urls;
 
     public async Task StartAsync(int port = DefaultPort)

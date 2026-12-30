@@ -1,6 +1,6 @@
 name: Publish npm package
 
-# Publish a GitHub release tagged web-v<version>. npm trusts this workflow, there is no token.
+# Publish a GitHub release tagged web-v<version>, not as the latest one: the app updates from that. npm trusts this workflow, there is no token.
 on:
   release:
     types: [published]
