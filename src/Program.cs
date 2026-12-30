@@ -21,6 +21,9 @@ public static class Program
             {
                 Autostart.Set(false);
                 AppLink.Set(false);
+                // The settings stay; installing again turns the start after sign-in on again.
+                try { Settings.Load(Settings.DefaultPath).Update(s => s.StartAtLoginDecided = false); }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
             });
         }
         velopack.Run();
