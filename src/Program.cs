@@ -10,7 +10,10 @@ public static class Program
     public static void Main(string[] args)
     {
         // First: the installer and the updater start the app with their own arguments and it must end right away.
-        var velopack = VelopackApp.Build();
+        var velopack = VelopackApp.Build()
+            // Otherwise a second click on the icon installs a waiting update and kills the app while it signs.
+            .SetAutoApplyOnStartup(false)
+            .OnRestarted(_ => Updates.JustRestarted = true);
         if (OperatingSystem.IsWindows()) velopack.OnBeforeUninstallFastCallback(_ => Autostart.Set(false));
         velopack.Run();
 

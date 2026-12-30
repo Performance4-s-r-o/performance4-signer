@@ -1,10 +1,8 @@
 name: Website
 
 # https://signer.performance4.cz
+# By hand: the download links lead nowhere until the first release.
 on:
-  push:
-    branches: [main]
-    paths: [site/**, .github/workflows/site.yml]
   workflow_dispatch:
 
 permissions:

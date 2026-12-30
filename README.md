@@ -49,8 +49,10 @@ Usage, data format and error codes: [web/README.md](web/README.md).
 `git tag v1.2.3 && git push origin v1.2.3` builds both installers into a draft release. Publish the draft and
 the website offers it and installed apps update to it by themselves, within six hours and never during signing.
 
-- Settings of the repository: secrets `APPLE_CERTIFICATE_P12_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`,
-  `APPLE_APP_PASSWORD`; variables `APPLE_IDENTITY` (`Developer ID Application: Name`), `APPLE_TEAM_ID`.
+- Before the first release create the environment `release` with a required reviewer and put there the secrets
+  `APPLE_CERTIFICATE_P12_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_APP_PASSWORD` and the variables `APPLE_IDENTITY` (`Developer ID Application: Name`), `APPLE_TEAM_ID`.
+- Website: Settings → Pages → source GitHub Actions, custom domain `signer.performance4.cz`, a DNS record
+  `CNAME signer → performance4-s-r-o.github.io`, then run the workflow Website by hand after every change.
 - "Latest" must always be a release of the app. Untick **Set as the latest release** for the npm package (`web-v*`).
 - Updates are checked against the hash in the release over HTTPS, so whoever can publish a release can change
   the installed app.

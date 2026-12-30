@@ -40,6 +40,8 @@ jobs:
 
   mac:
     runs-on: macos-latest
+    # Holds the Apple secrets and waits for an approval, so a tag alone does not get them.
+    environment: release
     timeout-minutes: 40
     env:
       IDENTITY: ${{ vars.APPLE_IDENTITY }}
