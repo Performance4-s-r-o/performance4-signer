@@ -14,6 +14,8 @@ public sealed class LocalServerTests : IAsyncLifetime
     {
         public DateTimeOffset Now = DateTimeOffset.UtcNow;
         public override DateTimeOffset GetUtcNow() => Now;
+        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
+        public override long GetTimestamp() => Now.UtcTicks;
     }
 
     private readonly X509Certificate2 _certificate = TestData.Ec();
@@ -226,10 +228,25 @@ public sealed class LocalServerTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Expired_session_ends_its_approval()
+    {
+        var first = new Approval(_certificate);
+        _user = (_, _) => Task.FromResult<Approval?>(first);
+        await Open();
+        _clock.Now += TimeSpan.FromMinutes(11);
+        _user = (_, _) => Task.FromResult<Approval?>(new(_certificate));
+        await Open();
+        Assert.True(first.Ended);
+    }
+
+    [Fact]
     public async Task Unexpected_error_of_a_driver_is_reported_to_the_site()
     {
         _sign = (_, _) => throw new InvalidOperationException();
+        var approval = new Approval(_certificate);
+        _user = (_, _) => Task.FromResult<Approval?>(approval);
         var (_, body, response) = await Sign(await Open());
+        Assert.True(approval.Ended);
         Assert.Equal("SIGN_FAILED", Code(body));
         Assert.True(response.Headers.Contains("Access-Control-Allow-Origin"));
     }

@@ -61,7 +61,8 @@ public sealed class LocalServer(Approve approve, Func<string, bool> isBlocked, T
     private readonly SemaphoreSlim _window = new(1, 1);
     // Guarded by _window.
     private readonly HashSet<string> _refused = [];
-    private DateTimeOffset _lastRefusal;
+    // Not the time of day: setting the clock back would make every site wait.
+    private long? _lastRefusal;
     private WebApplication? _app;
 
     public int Port { get; private set; }
@@ -152,12 +153,12 @@ public sealed class LocalServer(Approve approve, Func<string, bool> isBlocked, T
             var origin = http.Request.Headers.Origin.ToString();
             // Nobody may put the window back the moment the user closes it. All sites wait:
             // one owner can have any number of them.
-            if (_clock.GetUtcNow() - _lastRefusal < PauseAfterRefusal) return Error(409, "BUSY");
+            if (_lastRefusal is { } last && _clock.GetElapsedTime(last) < PauseAfterRefusal) return Error(409, "BUSY");
             var repeated = _refused.Contains(origin);
             var approval = await approve(new(origin, documents, repeated), http.RequestAborted);
             if (approval is null)
             {
-                _lastRefusal = _clock.GetUtcNow();
+                _lastRefusal = _clock.GetTimestamp();
                 // A page that went away closed the window itself, the user refused nothing.
                 if (!http.RequestAborted.IsCancellationRequested) _refused.Add(origin);
                 return Error(403, "CANCELLED");

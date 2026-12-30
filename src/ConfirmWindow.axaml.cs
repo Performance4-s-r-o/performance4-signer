@@ -40,6 +40,7 @@ public partial class ConfirmWindow : Window
     private DispatcherTimer? _timeout;
     private int _shown;
     private bool _readable;
+    private bool _pageChanged;
 
     public ConfirmWindow() : this(new("https://example.com", ["example.pdf"]), new()) { }
 
@@ -60,7 +61,11 @@ public partial class ConfirmWindow : Window
         Load();
         Activated += (_, _) => WaitUntilReadable();
         // The page changes after a click, so the second half of a double click would hit another button, such as Cancel.
-        AddHandler(PointerPressedEvent, (_, e) => e.Handled = e.ClickCount > 1, RoutingStrategies.Tunnel);
+        AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            if (e.ClickCount == 1) _pageChanged = false;
+            e.Handled = _pageChanged;
+        }, RoutingStrategies.Tunnel);
     }
 
     // A website could make the user click just where the window is about to appear.
@@ -174,6 +179,7 @@ public partial class ConfirmWindow : Window
 
     private void ShowPage(Control page)
     {
+        _pageChanged = true;
         foreach (var other in new Control[] { ConfirmPage, PickerPage, HelpPage, ProgressPage, DonePage }) other.IsVisible = other == page;
     }
 

@@ -24,7 +24,7 @@ try {
 | state | meaning |
 |---|---|
 | `ready` | the app is running |
-| `no-app` | not installed or not running |
+| `no-app` | not installed or not running, or the user closed the question of the browser without an answer |
 | `outdated` | the app is too old for this version of the package |
 | `denied` | the user blocked this website in the app |
 | `blocked` | the browser refuses this website access to apps on the computer |
