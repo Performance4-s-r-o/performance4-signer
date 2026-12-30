@@ -7,8 +7,10 @@ updates:
     groups:
       avalonia:
         patterns: ["Avalonia*"]
-      xunit:
-        patterns: ["xunit*"]
+    ignore:
+      # Avalonia.Headless.XUnit is built for xunit.v3 3.x.
+      - dependency-name: "xunit*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

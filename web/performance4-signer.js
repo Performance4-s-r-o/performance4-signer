@@ -36,7 +36,8 @@ async function accessBlocked() {
   for (const name of ["loopback-network", "local-network-access"]) {
     try {
       const { state } = await navigator.permissions.query({ name })
-      // Chrome asks only once something answers on the port, so "prompt" after a failed call means no app.
+      // Chrome asks only once something answers on the port, so "prompt" after a failed call
+      // nearly always means no app. It stays also when the user closed the question; the next call asks again.
       return state === "denied"
     } catch {
       // Name unknown to this browser.

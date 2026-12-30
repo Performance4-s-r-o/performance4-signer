@@ -179,8 +179,8 @@ public class WindowTests
             window.MouseDown(at, MouseButton.Left, keys);
             window.MouseUp(at, MouseButton.Left, keys);
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-            window.CaptureRenderedFrame();
         }
+        window.CaptureRenderedFrame();
     }
 
     [AvaloniaFact]
@@ -192,8 +192,23 @@ public class WindowTests
         Click(window, window.ChangeButton, 1);
         Click(window, window.UseButton, 2);
         Assert.False(window.Decision.IsCompleted);
+        Assert.False(window.SignButton.IsEnabled);
         await Readable(window);
         Click(window, window.SignButton, 2);
+        Assert.False((await window.Decision)!.Ended);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Impatient_clicking_signs_once_the_button_is_ready()
+    {
+        var window = new ConfirmWindow(new("https://a.cz", ["a.pdf"]), NewSettings(), () => [TestData.Ec()]);
+        window.Show();
+        for (var i = 0; i < 100 && !window.Decision.IsCompleted; i++)
+        {
+            Click(window, window.SignButton, 1);
+            await Task.Delay(100, TestContext.Current.CancellationToken);
+        }
         Assert.False((await window.Decision)!.Ended);
         window.Close();
     }

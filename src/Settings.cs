@@ -22,10 +22,10 @@ public sealed class Settings
     {
         Settings settings;
         var unread = false;
-        try { settings = JsonSerializer.Deserialize<Settings>(File.ReadAllText(path)) ?? new(); }
+        try { settings = JsonSerializer.Deserialize<Settings>(Read(path)) ?? new(); }
         // A missing or damaged file means defaults: every site is then unknown and has to ask again.
         catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException or JsonException) { settings = new(); }
-        // Locked by a backup or an antivirus: saving would replace a good file, blocked sites included.
+        // Still locked: saving would replace a good file, blocked sites included.
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { settings = new(); unread = true; }
         // Edited by hand: null lists, a wrong site or an unknown language must not stop the app.
         settings.AllowedSites ??= [];
@@ -36,6 +36,16 @@ public sealed class Settings
         settings._path = path;
         settings._unread = unread;
         return settings;
+    }
+
+    private static string Read(string path)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try { return File.ReadAllText(path); }
+            // A backup or an antivirus holds a file for a moment only.
+            catch (IOException e) when (e is not (FileNotFoundException or DirectoryNotFoundException) && attempt < 10) { Thread.Sleep(200); }
+        }
     }
 
     // Read by server threads, changed by the UI thread.

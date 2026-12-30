@@ -80,7 +80,7 @@ public sealed class App : Application
             _settingsWindow.ShowOverFullScreenApps();
         }
         // Activating alone does not bring back a minimized window on Windows.
-        _settingsWindow.WindowState = WindowState.Normal;
+        if (_settingsWindow.WindowState == WindowState.Minimized) _settingsWindow.WindowState = WindowState.Normal;
         _settingsWindow.Activate();
     }
 
