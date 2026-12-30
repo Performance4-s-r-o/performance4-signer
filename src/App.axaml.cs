@@ -55,8 +55,17 @@ public sealed class App : Application
         // A tray icon alone does not tell a new user that the app runs and what to set.
         if (!File.Exists(Settings.DefaultPath))
         {
-            try { _settings.Update(_ => { }); }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            try
+            {
+                // Websites find the app only while it runs; the window below shows the box ticked.
+                // From the disk image nothing is saved, so the first start after installing gets here again.
+                if (Updates.IsInstalled)
+                {
+                    Autostart.Set(true);
+                    _settings.Update(_ => { });
+                }
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
             ShowSettings();
         }
         await Updates.RunAsync(() => _server.IsBusy || _settingsWindow is not null, () => desktop.Shutdown());

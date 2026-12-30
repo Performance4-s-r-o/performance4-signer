@@ -14,7 +14,15 @@ public static class Program
             // Otherwise a second click on the icon installs a waiting update and kills the app while it signs.
             .SetAutoApplyOnStartup(false)
             .OnRestarted(_ => Updates.JustRestarted = true);
-        if (OperatingSystem.IsWindows()) velopack.OnBeforeUninstallFastCallback(_ => Autostart.Set(false));
+        if (OperatingSystem.IsWindows())
+        {
+            velopack.OnAfterInstallFastCallback(_ => AppLink.Set(true));
+            velopack.OnBeforeUninstallFastCallback(_ =>
+            {
+                Autostart.Set(false);
+                AppLink.Set(false);
+            });
+        }
         velopack.Run();
 
         using var single = new Mutex(true, "Performance4Signer", out var first);

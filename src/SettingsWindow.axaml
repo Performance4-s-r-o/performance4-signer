@@ -86,7 +86,7 @@
         </StackPanel>
         <StackPanel Spacing="4">
           <TextBlock Classes="heading" Text="{l:T Libraries}" />
-          <TextBlock Classes="muted" FontSize="13" LineHeight="20" TextWrapping="Wrap" Text=".NET, Avalonia, SkiaSharp, HarfBuzz, Inter" />
+          <TextBlock Classes="muted" FontSize="13" LineHeight="20" TextWrapping="Wrap" Text=".NET, Avalonia, SkiaSharp, HarfBuzz, Inter, Velopack" />
         </StackPanel>
       </StackPanel>
     </ScrollViewer>
