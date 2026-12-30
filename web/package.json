@@ -1,0 +1,24 @@
+{
+  "name": "@performance4/signer",
+  "version": "0.1.0",
+  "description": "Sign documents from a website with a certificate in the user's computer, through the Performance4 Signer desktop app",
+  "license": "MIT",
+  "author": "Performance4 s.r.o.",
+  "homepage": "https://github.com/Performance4-s-r-o/performance4-signer/tree/main/web",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Performance4-s-r-o/performance4-signer.git",
+    "directory": "web"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "types": "./performance4-signer.d.ts",
+    "default": "./performance4-signer.js"
+  },
+  "types": "./performance4-signer.d.ts",
+  "main": "./performance4-signer.js",
+  "files": ["performance4-signer.js", "performance4-signer.d.ts"],
+  "scripts": { "test": "node --test" },
+  "publishConfig": { "access": "public" }
+}

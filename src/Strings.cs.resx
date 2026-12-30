@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Settings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Quit" xml:space="preserve"><value>Ukončit</value></data>
+  <data name="Running" xml:space="preserve"><value>Připraveno k podpisu</value></data>
+  <data name="PortTaken" xml:space="preserve"><value>Nedostupné: port {0} používá jiný program</value></data>
+  <data name="ConfirmTitle" xml:space="preserve"><value>Potvrzení podpisu</value></data>
+  <data name="AsksToSign" xml:space="preserve"><value>žádá o váš podpis</value></data>
+  <data name="NewSite" xml:space="preserve"><value>Tento web žádá poprvé. Pokračujte, jen pokud jste podepisování sami zahájili.</value></data>
+  <data name="Documents" xml:space="preserve"><value>Dokumenty ({0})</value></data>
+  <data name="Certificate" xml:space="preserve"><value>Certifikát</value></data>
+  <data name="MakeDefault" xml:space="preserve"><value>Příště předvybrat tento certifikát</value></data>
+  <data name="Sign" xml:space="preserve"><value>Podepsat</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Block" xml:space="preserve"><value>Zablokovat web</value></data>
+  <data name="NotListed" xml:space="preserve"><value>Nevidíte svůj certifikát?</value></data>
+  <data name="NotListedHelp" xml:space="preserve"><value>1. Zkontrolujte, že je USB klíčenka nebo karta připojená.
+2. Nainstalujte ovladač od vydavatele certifikátu.
+3. Klíčenku odpojte, znovu připojte a načtěte seznam. Když to nepomůže, restartujte počítač.</value></data>
+  <data name="NotListedMac" xml:space="preserve"><value>Některé klíčenky macOS nepodporuje. Ověřte to u vydavatele certifikátu.</value></data>
+  <data name="Reload" xml:space="preserve"><value>Načíst znovu</value></data>
+  <data name="CopySupport" xml:space="preserve"><value>Zkopírovat údaje pro podporu</value></data>
+  <data name="Usable" xml:space="preserve"><value>Vydal {0}, platí do {1}</value></data>
+  <data name="Expired" xml:space="preserve"><value>Platnost skončila {0}</value></data>
+  <data name="NotYetValid" xml:space="preserve"><value>Certifikát ještě neplatí</value></data>
+  <data name="NoPrivateKey" xml:space="preserve"><value>Chybí soukromý klíč</value></data>
+  <data name="NotForSigning" xml:space="preserve"><value>Není určený k podepisování</value></data>
+  <data name="UnsupportedKey" xml:space="preserve"><value>Nepodporovaný typ klíče</value></data>
+  <data name="DefaultMissing" xml:space="preserve"><value>Výchozí certifikát není dostupný. Připojte klíčenku, nebo vyberte jiný.</value></data>
+  <data name="NoCertificates" xml:space="preserve"><value>Nenašli jsme žádný certifikát.</value></data>
+  <data name="StoreFailed" xml:space="preserve"><value>Certifikáty se nepodařilo načíst.</value></data>
+  <data name="StartAtLogin" xml:space="preserve"><value>Spouštět po přihlášení</value></data>
+  <data name="Language" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="SystemLanguage" xml:space="preserve"><value>Podle systému</value></data>
+  <data name="DefaultCertificate" xml:space="preserve"><value>Výchozí certifikát</value></data>
+  <data name="None" xml:space="preserve"><value>Žádný</value></data>
+  <data name="NotAvailable" xml:space="preserve"><value>Teď není dostupný</value></data>
+  <data name="Clear" xml:space="preserve"><value>Zrušit výběr</value></data>
+  <data name="Websites" xml:space="preserve"><value>Weby</value></data>
+  <data name="NoWebsites" xml:space="preserve"><value>Zatím nežádal žádný web.</value></data>
+  <data name="Allowed" xml:space="preserve"><value>Povolený</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Zablokovaný</value></data>
+  <data name="Remove" xml:space="preserve"><value>Odebrat</value></data>
+  <data name="Version" xml:space="preserve"><value>Verze {0}</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Změnu se nepodařilo uložit.</value></data>
+  <data name="Signing" xml:space="preserve"><value>Podepisuji dokument {0}/{1}</value></data>
+  <data name="PinHint" xml:space="preserve"><value>Pokud se systém zeptá na PIN nebo heslo, zadejte ho v jeho okně.</value></data>
+  <data name="SigningAs" xml:space="preserve"><value>Podepisuji jako</value></data>
+  <data name="Change" xml:space="preserve"><value>Změnit</value></data>
+  <data name="Choose" xml:space="preserve"><value>Vybrat</value></data>
+  <data name="NoneChosen" xml:space="preserve"><value>Není vybraný certifikát</value></data>
+  <data name="ChooseCertificate" xml:space="preserve"><value>Vyberte certifikát</value></data>
+  <data name="Use" xml:space="preserve"><value>Použít</value></data>
+  <data name="Back" xml:space="preserve"><value>Zpět</value></data>
+  <data name="Starting" xml:space="preserve"><value>Spouští se</value></data>
+  <data name="BatchPin" xml:space="preserve"><value>Klíčenka si může vyžádat PIN u každého dokumentu.</value></data>
+  <data name="CopyFailed" xml:space="preserve"><value>Údaje se nepodařilo zkopírovat</value></data>
+  <data name="RepeatedSite" xml:space="preserve"><value>Tento web žádá znovu, i když jste ho odmítli.</value></data>
+  <data name="About" xml:space="preserve"><value>O aplikaci</value></data>
+  <data name="AboutText" xml:space="preserve"><value>Podepisuje dokumenty z webu certifikátem, který máte v tomto počítači, na USB klíčence nebo na kartě.</value></data>
+  <data name="AboutPrivacy" xml:space="preserve"><value>Soukromý klíč zůstává tam, kde je uložený, a webu se nikdy nepředává. Obsah dokumentů aplikace nevidí, dostává jen jejich názvy a otisky.</value></data>
+  <data name="Libraries" xml:space="preserve"><value>Použitý software</value></data>
+  <data name="Copied" xml:space="preserve"><value>Zkopírováno</value></data>
+  <data name="Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Created" xml:space="preserve"><value>Podpis vytvořen</value></data>
+  <data name="CreatedNote" xml:space="preserve"><value>Podepsali jsme otisk souboru. Dokument se dokončí v prohlížeči.</value></data>
+  <data name="CreatedMany" xml:space="preserve"><value>Podpisy vytvořeny</value></data>
+  <data name="CreatedManyNote" xml:space="preserve"><value>Podepsali jsme otisky souborů. Dokumenty se dokončí v prohlížeči.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Zdrojový kód (AGPL-3.0)</value></data>
+</root>

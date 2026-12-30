@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Quit" xml:space="preserve"><value>Quit</value></data>
+  <data name="Running" xml:space="preserve"><value>Ready to sign</value></data>
+  <data name="PortTaken" xml:space="preserve"><value>Not available: port {0} is used by another program</value></data>
+  <data name="ConfirmTitle" xml:space="preserve"><value>Confirm signature</value></data>
+  <data name="AsksToSign" xml:space="preserve"><value>wants your signature</value></data>
+  <data name="NewSite" xml:space="preserve"><value>This website is asking for the first time. Continue only if you started the signing yourself.</value></data>
+  <data name="Documents" xml:space="preserve"><value>Documents ({0})</value></data>
+  <data name="Certificate" xml:space="preserve"><value>Certificate</value></data>
+  <data name="MakeDefault" xml:space="preserve"><value>Preselect this certificate next time</value></data>
+  <data name="Sign" xml:space="preserve"><value>Sign</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Block" xml:space="preserve"><value>Block this website</value></data>
+  <data name="NotListed" xml:space="preserve"><value>Can't see your certificate?</value></data>
+  <data name="NotListedHelp" xml:space="preserve"><value>1. Check that the USB token or card is connected.
+2. Install the driver from the certificate issuer.
+3. Disconnect the token, connect it again and reload the list. If that does not help, restart the computer.</value></data>
+  <data name="NotListedMac" xml:space="preserve"><value>macOS does not support some tokens. Ask the certificate issuer.</value></data>
+  <data name="Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="CopySupport" xml:space="preserve"><value>Copy details for support</value></data>
+  <data name="Usable" xml:space="preserve"><value>Issued by {0}, valid until {1}</value></data>
+  <data name="Expired" xml:space="preserve"><value>Expired on {0}</value></data>
+  <data name="NotYetValid" xml:space="preserve"><value>Not valid yet</value></data>
+  <data name="NoPrivateKey" xml:space="preserve"><value>The private key is missing</value></data>
+  <data name="NotForSigning" xml:space="preserve"><value>Not intended for signing</value></data>
+  <data name="UnsupportedKey" xml:space="preserve"><value>Unsupported key type</value></data>
+  <data name="DefaultMissing" xml:space="preserve"><value>Your default certificate is not available. Connect the token or choose another one.</value></data>
+  <data name="NoCertificates" xml:space="preserve"><value>No certificates found.</value></data>
+  <data name="StoreFailed" xml:space="preserve"><value>The certificates could not be read.</value></data>
+  <data name="StartAtLogin" xml:space="preserve"><value>Start after sign-in</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="SystemLanguage" xml:space="preserve"><value>System</value></data>
+  <data name="DefaultCertificate" xml:space="preserve"><value>Default certificate</value></data>
+  <data name="None" xml:space="preserve"><value>None</value></data>
+  <data name="NotAvailable" xml:space="preserve"><value>Not available now</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Websites" xml:space="preserve"><value>Websites</value></data>
+  <data name="NoWebsites" xml:space="preserve"><value>No website has asked yet.</value></data>
+  <data name="Allowed" xml:space="preserve"><value>Allowed</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Blocked</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>The change could not be saved.</value></data>
+  <data name="Signing" xml:space="preserve"><value>Signing document {0}/{1}</value></data>
+  <data name="PinHint" xml:space="preserve"><value>If the system asks for a PIN or password, enter it in the system's own window.</value></data>
+  <data name="SigningAs" xml:space="preserve"><value>Signing as</value></data>
+  <data name="Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Choose" xml:space="preserve"><value>Choose</value></data>
+  <data name="NoneChosen" xml:space="preserve"><value>No certificate chosen</value></data>
+  <data name="ChooseCertificate" xml:space="preserve"><value>Choose a certificate</value></data>
+  <data name="Use" xml:space="preserve"><value>Use</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Starting" xml:space="preserve"><value>Starting</value></data>
+  <data name="BatchPin" xml:space="preserve"><value>A token may ask for the PIN for every document.</value></data>
+  <data name="CopyFailed" xml:space="preserve"><value>The details could not be copied</value></data>
+  <data name="RepeatedSite" xml:space="preserve"><value>This website is asking again although you refused it.</value></data>
+  <data name="About" xml:space="preserve"><value>About</value></data>
+  <data name="AboutText" xml:space="preserve"><value>Signs documents from websites with a certificate stored on this computer, a USB token or a card.</value></data>
+  <data name="AboutPrivacy" xml:space="preserve"><value>The private key stays where it is stored and is never given to a website. The app does not see the documents, only their names and fingerprints.</value></data>
+  <data name="Libraries" xml:space="preserve"><value>Software used</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Created" xml:space="preserve"><value>Signature created</value></data>
+  <data name="CreatedNote" xml:space="preserve"><value>We signed the fingerprint of the file. The document will be finished in your browser.</value></data>
+  <data name="CreatedMany" xml:space="preserve"><value>Signatures created</value></data>
+  <data name="CreatedManyNote" xml:space="preserve"><value>We signed the fingerprints of the files. The documents will be finished in your browser.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Source code (AGPL-3.0)</value></data>
+</root>

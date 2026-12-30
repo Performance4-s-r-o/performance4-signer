@@ -1,0 +1,177 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Performance4Signer"
+        x:Class="Performance4Signer.ConfirmWindow"
+        Title="{l:T ConfirmTitle}" Icon="avares://Performance4Signer/Assets/icon.png"
+        Width="460" Height="600" MinWidth="420" MinHeight="560"
+        Topmost="True" CanMinimize="False" WindowStartupLocation="CenterScreen">
+  <DockPanel>
+  <Border DockPanel.Dock="Top" Classes="titlebar" />
+  <Panel>
+    <DockPanel x:Name="ConfirmPage">
+      <Border DockPanel.Dock="Bottom" Classes="footer">
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+          <Button Classes="secondary" Content="{l:T Cancel}" Click="OnCancel" />
+          <Button x:Name="SignButton" Classes="primary" Content="{l:T Sign}" Click="OnSign" />
+        </StackPanel>
+      </Border>
+      <StackPanel DockPanel.Dock="Bottom" Margin="28,12,28,24" Spacing="4">
+        <TextBlock x:Name="Message" Classes="bad" TextWrapping="Wrap" IsVisible="False" />
+        <TextBlock x:Name="BatchPin" Classes="muted" Text="{l:T BatchPin}" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <TextBlock Classes="muted" Text="{l:T SigningAs}" />
+        <Border Classes="signature">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <TextBlock x:Name="SignerName" Classes="signer" />
+            <Button x:Name="ChangeButton" Grid.Column="1" Classes="link" VerticalAlignment="Bottom" Click="OnChange" />
+          </Grid>
+        </Border>
+        <TextBlock x:Name="SignerDetail" Classes="muted" TextWrapping="Wrap" Margin="0,4,0,0" />
+      </StackPanel>
+      <DockPanel Margin="28,12,28,0">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock x:Name="Site" Classes="title" />
+            <TextBlock Classes="muted" Text="{l:T AsksToSign}" />
+          </StackPanel>
+          <Border Classes="logo" Grid.Column="1" Width="32" Height="32" CornerRadius="7" VerticalAlignment="Top">
+            <Image Source="avares://Performance4Signer/Assets/icon.png" />
+          </Border>
+        </Grid>
+        <Border x:Name="SiteNotice" DockPanel.Dock="Top" Classes="notice" Margin="0,20,0,0">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+            <Path Data="M9,1 L17.5,16 H0.5 Z M9,6 V10.5 M9,12.6 V13.8" Stroke="{DynamicResource NoticeInk}" StrokeThickness="1.6" StrokeJoin="Round" StrokeLineCap="Round" VerticalAlignment="Center" />
+            <TextBlock x:Name="SiteWarning" Grid.Column="1" TextWrapping="Wrap" LineHeight="19" VerticalAlignment="Center" />
+            <Button x:Name="BlockButton" Grid.Column="2" VerticalAlignment="Center" Content="{l:T Block}" Click="OnBlock" />
+          </Grid>
+        </Border>
+        <TextBlock x:Name="DocumentsHeading" DockPanel.Dock="Top" Classes="heading" Margin="0,20,0,8" />
+        <ScrollViewer x:Name="DocumentsScroll">
+          <ItemsControl x:Name="Documents">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,4">
+                  <Path Data="M1,1 H10 L15,6 V19 H1 Z M10,1 V6 H15" Stroke="{DynamicResource Muted}" StrokeThickness="1.4" Stretch="Uniform" Height="17" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="{Binding}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </DockPanel>
+
+    <DockPanel x:Name="PickerPage" IsVisible="False">
+      <Border DockPanel.Dock="Bottom" Classes="footer">
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+          <Button x:Name="BackButton" Classes="secondary" Content="{l:T Back}" Click="OnBack" />
+          <Button x:Name="UseButton" Classes="primary" Content="{l:T Use}" Click="OnUse" />
+        </StackPanel>
+      </Border>
+      <StackPanel DockPanel.Dock="Bottom" Margin="28,8,28,12" Spacing="4">
+        <CheckBox x:Name="MakeDefault" Content="{l:T MakeDefault}" />
+        <Button Classes="link" Content="{l:T NotListed}" Click="OnHelp" />
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Top" Margin="28,12,28,12" Spacing="8">
+        <TextBlock Classes="title" Text="{l:T ChooseCertificate}" />
+        <TextBlock x:Name="PickerMessage" Classes="bad" TextWrapping="Wrap" IsVisible="False" />
+      </StackPanel>
+      <ListBox x:Name="List" Margin="16,0,4,0" Background="Transparent" AutomationProperties.Name="{l:T Certificate}" SelectionChanged="OnSelected">
+        <ListBox.Styles>
+          <Style Selector="ListBoxItem" x:DataType="l:CertificateItem">
+            <Setter Property="IsEnabled" Value="{Binding IsUsable}" />
+            <Setter Property="Padding" Value="0" />
+            <!-- Room for the scroll bar. -->
+            <Setter Property="Margin" Value="0,0,12,2" />
+          </Style>
+          <Style Selector="ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+          </Style>
+          <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+          </Style>
+          <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Footer}" />
+            <Setter Property="CornerRadius" Value="8" />
+          </Style>
+          <Style Selector="Ellipse.ring">
+            <Setter Property="Stroke" Value="{DynamicResource Muted}" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+          </Style>
+          <Style Selector="ListBoxItem:selected Ellipse.ring">
+            <Setter Property="Stroke" Value="{DynamicResource Brand}" />
+            <Setter Property="StrokeThickness" Value="6" />
+          </Style>
+          <Style Selector="ListBoxItem:disabled Ellipse.ring"><Setter Property="Opacity" Value="0.4" /></Style>
+          <Style Selector="ListBoxItem TextBlock.name"><Setter Property="Foreground" Value="{DynamicResource Ink}" /></Style>
+          <!-- The reason why a certificate cannot be used has to stay readable. -->
+          <Style Selector="ListBoxItem:disabled TextBlock.name"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></Style>
+        </ListBox.Styles>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="l:CertificateItem">
+            <Border Padding="12,10">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Ellipse Classes="ring" Width="18" Height="18" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <TextBlock Classes="heading name" FontSize="15" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="muted" FontSize="13" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <DockPanel x:Name="HelpPage" IsVisible="False">
+      <Border DockPanel.Dock="Bottom" Classes="footer">
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+          <Button Classes="secondary" Content="{l:T Back}" Click="OnHelpBack" />
+          <Button Classes="primary" Content="{l:T Reload}" Click="OnReload" />
+        </StackPanel>
+      </Border>
+      <ScrollViewer>
+        <StackPanel Margin="28,12,28,28" Spacing="20">
+          <TextBlock Classes="title" Text="{l:T NotListed}" />
+          <TextBlock Text="{l:T NotListedHelp}" TextWrapping="Wrap" FontSize="15" LineHeight="26" />
+          <TextBlock x:Name="MacNote" Classes="muted" Text="{l:T NotListedMac}" TextWrapping="Wrap" />
+          <Button x:Name="CopyButton" Classes="link" Content="{l:T CopySupport}" Click="OnCopySupport" />
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+
+    <DockPanel x:Name="ProgressPage" IsVisible="False">
+      <Border DockPanel.Dock="Bottom" Classes="footer">
+        <Button Classes="secondary" HorizontalAlignment="Right" Content="{l:T Cancel}" Click="OnCancel" />
+      </Border>
+      <StackPanel Margin="28" Spacing="28" VerticalAlignment="Center">
+        <StackPanel Spacing="8">
+          <TextBlock x:Name="ProgressTitle" Classes="title" />
+          <TextBlock Classes="muted" FontSize="15" Text="{l:T PinHint}" TextWrapping="Wrap" />
+        </StackPanel>
+        <ProgressBar x:Name="Bar" Height="6" CornerRadius="3" Background="{DynamicResource Line}" Foreground="{DynamicResource Brand}" />
+        <StackPanel>
+          <Border Classes="signature"><TextBlock x:Name="ProgressName" Classes="signer" /></Border>
+          <TextBlock x:Name="ProgressSite" Classes="muted" Margin="0,8,0,0" />
+        </StackPanel>
+      </StackPanel>
+    </DockPanel>
+
+    <DockPanel x:Name="DonePage" IsVisible="False">
+      <Border DockPanel.Dock="Bottom" Classes="footer">
+        <Button Classes="secondary" HorizontalAlignment="Right" Content="{l:T Close}" Click="OnCancel" />
+      </Border>
+      <StackPanel Margin="28" Spacing="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Panel Width="96" Height="96" HorizontalAlignment="Center">
+          <Ellipse Stroke="{DynamicResource Line}" StrokeThickness="5" />
+          <Arc x:Name="Countdown" Classes="countdown" Stroke="{DynamicResource Brand}" StrokeThickness="5" StrokeLineCap="Round" StartAngle="-90" SweepAngle="360" />
+          <Path Data="M0,13 L11,24 L32,0" Stroke="{DynamicResource Brand}" StrokeThickness="5" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Panel>
+        <StackPanel Spacing="6">
+          <TextBlock x:Name="DoneTitle" Classes="title" HorizontalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+          <TextBlock x:Name="DoneNote" Classes="muted" FontSize="15" MaxWidth="320" TextAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+      </StackPanel>
+    </DockPanel>
+  </Panel>
+  </DockPanel>
+</Window>

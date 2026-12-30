@@ -1,0 +1,183 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Performance4Signer.App"
+             Name="Performance4 Signer">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Ground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Ink" Color="#16211A" />
+          <SolidColorBrush x:Key="Muted" Color="#566159" />
+          <SolidColorBrush x:Key="Line" Color="#D8DFDA" />
+          <SolidColorBrush x:Key="Footer" Color="#F3F6F4" />
+          <SolidColorBrush x:Key="Brand" Color="#15803D" />
+          <SolidColorBrush x:Key="BrandHover" Color="#116932" />
+          <SolidColorBrush x:Key="OnBrand" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="BrandText" Color="#15803D" />
+          <SolidColorBrush x:Key="Bad" Color="#B42318" />
+          <SolidColorBrush x:Key="NoticeGround" Color="#FFF1D6" />
+          <SolidColorBrush x:Key="NoticeInk" Color="#6B4200" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Ground" Color="#171C19" />
+          <SolidColorBrush x:Key="Ink" Color="#EEF3F0" />
+          <SolidColorBrush x:Key="Muted" Color="#A3AFA7" />
+          <SolidColorBrush x:Key="Line" Color="#3A443E" />
+          <SolidColorBrush x:Key="Footer" Color="#202723" />
+          <SolidColorBrush x:Key="Brand" Color="#35B368" />
+          <SolidColorBrush x:Key="BrandHover" Color="#4CC47C" />
+          <SolidColorBrush x:Key="OnBrand" Color="#07140C" />
+          <SolidColorBrush x:Key="BrandText" Color="#5CCB88" />
+          <SolidColorBrush x:Key="Bad" Color="#FF9B8F" />
+          <SolidColorBrush x:Key="NoticeGround" Color="#3B2C10" />
+          <SolidColorBrush x:Key="NoticeInk" Color="#FFD98A" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#15803D" />
+        <ColorPaletteResources x:Key="Dark" Accent="#35B368" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource Ground}" />
+      <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+      <Setter Property="FontSize" Value="14" />
+      <!-- The window is one surface, the system only adds its buttons. -->
+      <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+      <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="36" />
+      <Setter Property="CanMaximize" Value="False" />
+    </Style>
+    <Style Selector="Border.titlebar">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="WindowDecorationProperties.ElementRole" Value="TitleBar" />
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.signer">
+      <Setter Property="FontSize" Value="28" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="TextBlock.heading"><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></Style>
+    <Style Selector="TextBlock.good"><Setter Property="Foreground" Value="{DynamicResource BrandText}" /></Style>
+    <Style Selector="TextBlock.bad"><Setter Property="Foreground" Value="{DynamicResource Bad}" /></Style>
+    <Style Selector="Border.notice">
+      <Setter Property="Background" Value="{DynamicResource NoticeGround}" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16,12" />
+    </Style>
+    <Style Selector="Border.notice TextBlock"><Setter Property="Foreground" Value="{DynamicResource NoticeInk}" /></Style>
+    <!-- The certificate stands on a line like a signature on paper. -->
+    <Style Selector="Border.signature">
+      <Setter Property="BorderBrush" Value="{DynamicResource Ink}" />
+      <Setter Property="BorderThickness" Value="0,0,0,2" />
+      <Setter Property="Padding" Value="0,4,0,8" />
+    </Style>
+    <Style Selector="Border.logo"><Setter Property="ClipToBounds" Value="True" /></Style>
+    <Style Selector="Border.row">
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="MinHeight" Value="52" />
+    </Style>
+    <Style Selector="ListBox.switch">
+      <Setter Property="Background" Value="{DynamicResource Footer}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="2" />
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ListBox.switch ListBoxItem">
+      <Setter Property="Padding" Value="12,7" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="ListBox.switch ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+    </Style>
+    <Style Selector="ListBox.switch ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Brand}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnBrand}" />
+    </Style>
+    <Style Selector="Arc.countdown.running">
+      <Style.Animations>
+        <Animation Duration="0:0:3" FillMode="Forward">
+          <KeyFrame Cue="0%"><Setter Property="SweepAngle" Value="360" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="SweepAngle" Value="0" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="Border.footer">
+      <Setter Property="Background" Value="{DynamicResource Footer}" />
+      <Setter Property="Padding" Value="28,16" />
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.primary, Button.secondary">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="Padding" Value="24,0" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource Brand}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnBrand}" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource BrandHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnBrand}" />
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="{DynamicResource Ground}" />
+      <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource BrandText}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.link:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+    </Style>
+    <Style Selector="Border.notice Button">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource NoticeInk}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NoticeInk}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="12,0" />
+    </Style>
+    <Style Selector="Border.notice Button:pointerover /template/ ContentPresenter#PART_ContentPresenter, Border.notice Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource NoticeInk}" />
+      <Setter Property="Foreground" Value="{DynamicResource NoticeGround}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NoticeInk}" />
+    </Style>
+  </Application.Styles>
+</Application>

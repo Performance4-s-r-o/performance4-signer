@@ -1,0 +1,59 @@
+# Performance4 Signer
+
+Desktop app for Windows (x64) and macOS (Apple silicon) that signs documents from a website with a certificate from the
+Windows certificate store or the macOS keychain. The key never leaves the store. The app does not
+touch PDF: it signs the attributes prepared by `presign` of
+[dotnet-signing-server](https://github.com/Performance4-s-r-o/dotnet-signing-server).
+
+There is no release yet.
+
+- `src/` – the app (.NET 10, Avalonia): tray icon, confirmation, settings, HTTP on `127.0.0.1:31447`
+- `web/` – client for websites, npm package `@performance4/signer`
+- `tools/DevHost/` – test page doing a real presign and sign with the code of dotnet-signing-server
+- `tests/`
+
+## Try it
+
+Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```bash
+P4SIGNER_TEST_CERTIFICATE=1 dotnet run --project src     # adds an in-memory test certificate, Debug only
+dotnet run --project tools/DevHost                       # http://localhost:5055, needs dotnet-signing-server cloned next to this repository
+dotnet test tests
+(cd web && npm test)
+```
+
+`P4SIGNER_SCREENSHOTS=<folder>` makes the tests save pictures of the windows.
+
+## Use from a website
+
+```bash
+npm install @performance4/signer    # not published yet; until then copy web/performance4-signer.js
+```
+
+Usage, data format and error codes: [web/README.md](web/README.md).
+
+## Rules the app enforces
+
+- `Host` must be 127.0.0.1 or localhost, `Origin` an https site (or localhost over http).
+- A site learns no certificate and gets no signature before the user confirms in the app's window.
+- One confirmation = one site, one certificate, one signature per document, 10 minutes from the last signature.
+- The Sign button works one second after the window appears, so a click meant for the website cannot confirm.
+- After a refusal every site has to wait two seconds, and the refused one can be blocked when it asks again.
+- Any failed signature ends the session.
+- Only CMS signed attributes bound to the chosen certificate are signed, nothing else.
+
+## Not done yet
+
+Installers, code signing, updates, Safari, websites allowed in advance by IT, sending the certificate
+chain, remote desktop and Citrix (the browser and the app must run on the same computer), USB tokens (untested), starting the app from a website,
+and several users signed in to one Windows server at once: they share 127.0.0.1, so only the first
+one gets the port.
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## Licence
+
+The app is [AGPL-3.0](LICENSE), the client in `web/` is [MIT](web/LICENSE). © 2026 Performance4 s.r.o.

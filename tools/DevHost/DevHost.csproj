@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SigningServer Condition="'$(SigningServer)' == ''">../../../dotnet-signing-server</SigningServer>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SigningServer)/dotnet-signing-server.csproj" />
+    <EmbeddedResource Include="index.html" LogicalName="index.html" />
+    <EmbeddedResource Include="../../web/performance4-signer.js" LogicalName="performance4-signer.js" />
+  </ItemGroup>
+</Project>
