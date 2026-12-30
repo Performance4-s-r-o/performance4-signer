@@ -52,6 +52,14 @@ public sealed class App : Application
             _status = "PortTaken";
         }
         UpdateMenu();
+        // A tray icon alone does not tell a new user that the app runs and what to set.
+        if (!File.Exists(Settings.DefaultPath))
+        {
+            try { _settings.Update(_ => { }); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            ShowSettings();
+        }
+        await Updates.RunAsync(() => _server.IsBusy || _settingsWindow is not null, () => desktop.Shutdown());
     }
 
     private string StatusText => Texts.Get(_status, LocalServer.DefaultPort.ToString());

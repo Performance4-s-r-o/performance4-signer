@@ -1,0 +1,110 @@
+name: Release
+
+# Push a tag v<version>. Creates a draft release with both installers; publishing the draft
+# makes it the latest one, which the website offers and installed apps update to.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  VPK: 1.2.161
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore tests --locked-mode
+      - run: dotnet test tests --no-restore
+      - run: dotnet publish src -c Release -r win-x64 --self-contained -p:Version="${GITHUB_REF_NAME#v}" -o app
+      - run: dotnet tool install -g vpk --version "$VPK"
+      # shortcut: not signed, Windows warns on install; add --azureTrustedSignFile once the signing account exists.
+      - run: >
+          vpk pack -u Performance4Signer -v "${GITHUB_REF_NAME#v}" -r win-x64 -p app -e Performance4Signer.exe
+          --packTitle "Performance4 Signer" --packAuthors "Performance4 s.r.o." -i packaging/icon.ico --noPortable -o out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: out/*
+          if-no-files-found: error
+
+  mac:
+    runs-on: macos-latest
+    # Holds the Apple secrets and waits for an approval, so a tag alone does not get them.
+    environment: release
+    timeout-minutes: 40
+    env:
+      IDENTITY: ${{ vars.APPLE_IDENTITY }}
+      KEYCHAIN: ${{ github.workspace }}/../signing.keychain-db
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore tests --locked-mode
+      - run: dotnet test tests --no-restore
+      - run: dotnet publish src -c Release -r osx-arm64 --self-contained -p:Version="${GITHUB_REF_NAME#v}" -o app
+      - run: dotnet tool install -g vpk --version "$VPK"
+      - name: Load the Apple certificate
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          password=$(openssl rand -hex 16)
+          printf %s "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$password" "$KEYCHAIN"
+          security set-keychain-settings -lut 3600 "$KEYCHAIN"
+          security unlock-keychain -p "$password" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$CERTIFICATE_PASSWORD" -f pkcs12 -k "$KEYCHAIN" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" login.keychain-db
+          xcrun notarytool store-credentials signer --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$KEYCHAIN"
+      - run: >
+          vpk pack -u Performance4Signer -v "${GITHUB_REF_NAME#v}" -r osx-arm64 -p app -e Performance4Signer
+          --packTitle "Performance4 Signer" --packAuthors "Performance4 s.r.o." --bundleId cz.performance4.signer
+          -i packaging/icon.icns --noInst --signAppIdentity "$IDENTITY" --notaryProfile signer --keychain "$KEYCHAIN" -o out
+      - name: Disk image
+        run: |
+          mkdir image
+          ditto -x -k out/Performance4Signer-osx-Portable.zip image
+          ln -s /Applications image/Applications
+          hdiutil create -volname "Performance4 Signer" -srcfolder image -format UDZO out/Performance4Signer-mac.dmg
+          codesign --sign "$IDENTITY" --keychain "$KEYCHAIN" --timestamp out/Performance4Signer-mac.dmg
+          xcrun notarytool submit out/Performance4Signer-mac.dmg --keychain-profile signer --keychain "$KEYCHAIN" --wait
+          xcrun stapler staple out/Performance4Signer-mac.dmg
+          spctl --assess --type open --context context:primary-signature --verbose out/Performance4Signer-mac.dmg
+          rm out/Performance4Signer-osx-Portable.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac
+          path: out/*
+          if-no-files-found: error
+
+  draft:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" out/* --draft --verify-tag --generate-notes --title "Performance4 Signer ${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

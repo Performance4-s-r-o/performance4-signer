@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance4 Signer: sign with a certificate from your browser</title>
+<meta name="description" content="Performance4 Signer connects a website with a certificate in Windows or in the macOS keychain. Your private key stays with you.">
+<link rel="canonical" href="https://signer.performance4.cz/en/">
+<link rel="alternate" hreflang="cs" href="https://signer.performance4.cz/">
+<link rel="alternate" hreflang="en" href="https://signer.performance4.cz/en/">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a class="brand" href="/en/"><img src="/icon.png" width="34" height="34" alt="">Performance4 Signer</a><a class="lang" href="/" lang="cs">Čeština</a></header>
+<main>
+<section class="hero">
+<div class="say">
+<h1>Sign on the web with the certificate on your computer</h1>
+<p>Performance4 Signer connects a website with a certificate in Windows or in the macOS keychain. Your private key stays with you.</p>
+<div class="get">
+<a href="https://github.com/Performance4-s-r-o/performance4-signer/releases/latest/download/Performance4Signer-win-Setup.exe">Download for Windows<small>Windows 10 and 11, 64-bit</small></a>
+<a href="https://github.com/Performance4-s-r-o/performance4-signer/releases/latest/download/Performance4Signer-mac.dmg">Download for Mac<small>Apple silicon, macOS 14 or later</small></a>
+</div>
+<p class="note">Free and open source. Updates itself. Windows may warn about an unknown publisher during installation. <a href="https://github.com/Performance4-s-r-o/performance4-signer/releases">All versions</a></p>
+</div>
+<div class="show">
+<div class="win" role="img" aria-label="Sample app window: the website firma.sharepoint.com asks for a signature on two documents">
+<div aria-hidden="true"><img src="/icon.png" width="36" height="36" alt=""><strong>firma.sharepoint.com</strong><span>asks for your signature</span>
+<ul><li>Contract.pdf</li><li>Annex 1.pdf</li></ul>
+<span>Signing as</span><strong class="who">Jana Nováková</strong><span>Valid until 29 January 2028</span></div>
+<footer aria-hidden="true"><b>Cancel</b><b>Sign</b></footer>
+</div>
+</div>
+</section>
+<section class="band"><div class="in"><h2>Three steps from download to signature</h2><ol class="steps"><li><h3>Install and start it</h3><p>The app runs in the background. Look for its icon next to the clock, or in the menu bar on a Mac.</p></li><li><h3>Choose to sign with a certificate on the website</h3><p>A website that supports the app finds it by itself. Today that is Performance4Sign in SharePoint.</p></li><li><h3>Confirm in the app window</h3><p>You see which website asks and for which documents. Pick a certificate and sign, several documents at once if you like.</p></li></ol></div></section>
+<section class="band tint"><div class="in two"><h2>Nothing is signed until you confirm</h2><dl class="facts"><div><dt>The key never leaves your computer</dt><dd>The signature is made inside the certificate store. The website receives only the signature and the public certificate.</dd></div><div><dt>You decide on every request</dt><dd>A website learns nothing about your certificates until you confirm. You can block requests you did not ask for.</dd></div><div><dt>The app does not read your documents</dt><dd>It works only with their names and digital fingerprints. The content never reaches it.</dd></div><div><dt>You can check the code</dt><dd>The source is public <a href="https://github.com/Performance4-s-r-o/performance4-signer">on GitHub</a> under the AGPL-3.0 licence.</dd></div></dl></div></section>
+<section class="band"><div class="in two"><h2>What you need</h2><dl class="facts"><div><dt>A certificate with a signing key</dt><dd>It must be in the Windows certificate store or the macOS keychain. A USB token or card needs the driver from its maker.</dd></div><div><dt>Chrome, Edge or Firefox</dt><dd>On first use the browser may ask for access to apps on this computer. Allow it. Safari is not supported yet.</dd></div><div><dt>The app on the same computer as the browser</dt><dd>It does not work on phones, or over remote desktop when the browser runs on another machine.</dd></div></dl></div></section>
+</main>
+<footer class="band foot"><div class="in"><div><a href="mailto:support@performance4.cz">support@performance4.cz</a><a href="https://github.com/Performance4-s-r-o/performance4-signer">Source code</a><a href="https://performance4.cz">performance4.cz</a></div><p>© 2026 Performance4 s.r.o.</p></div></footer>
+</body>
+</html>
