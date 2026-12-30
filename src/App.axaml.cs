@@ -58,8 +58,9 @@ public sealed class App : Application
         {
             try
             {
-                Autostart.Set(true);
+                // Saved first: with settings that cannot be read or saved, it must not turn on again what the user turned off.
                 _settings.Update(s => s.StartAtLoginDecided = true);
+                Autostart.Set(true);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
         }
