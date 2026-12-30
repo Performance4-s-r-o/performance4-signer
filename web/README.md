@@ -33,6 +33,16 @@ try {
 On a public website Chrome first asks the user to allow access to apps on this computer; until they
 answer, `detect()` and `openSession()` wait. A Content-Security-Policy needs `connect-src http://127.0.0.1:31447`.
 
+## `openApp()`
+
+Starts the installed app through `performance4signer://` and resolves like `detect()` once it answers. Call it right in
+a click handler. A browser cannot tell a closed app from a missing one, so for `no-app` offer both buttons:
+
+```js
+openButton.onclick = async () => show((await openApp()).state)   // `no-app` after about 20 seconds
+downloadLink.href = DOWNLOAD_URL
+```
+
 ## Data format
 
 - `hashToSign`: DER of the CMS signed attributes (`SET OF`) in hex. Exactly three: content type `data`, a SHA-256

@@ -68,6 +68,26 @@ export async function detect() {
   }
 }
 
+/** Offer it when `detect` returns `no-app` or `outdated`. */
+export const DOWNLOAD_URL = "https://signer.performance4.cz"
+
+/**
+ * Starts the installed app and waits until it answers. Call it right in a click handler; the browser asks the user first.
+ * A browser never tells whether the app is installed: without it the result is `no-app` after about 20 seconds.
+ * @returns the same as `detect`
+ */
+export async function openApp() {
+  const link = document.createElement("a")
+  link.href = "performance4signer://open"
+  link.click()
+  const end = Date.now() + 20_000
+  for (;;) {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    const app = await detect()
+    if (app.state !== "no-app" || Date.now() > end) return app
+  }
+}
+
 /**
  * Shows the confirmation in the app and waits for the user. Call it before presign: one session
  * covers all the documents, lasts 10 minutes from the last signature and gives one signature per document.

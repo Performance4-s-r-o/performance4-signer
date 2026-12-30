@@ -14,9 +14,13 @@ export interface SignerSession {
   close(): Promise<void>
 }
 
-export function detect(): Promise<{
+export interface SignerApp {
   state: "ready" | "outdated" | "denied" | "blocked" | "no-app" | "unsupported"
   version?: string
-}>
+}
+
+export const DOWNLOAD_URL: string
+export function detect(): Promise<SignerApp>
+export function openApp(): Promise<SignerApp>
 
 export function openSession(documents: string[]): Promise<SignerSession>

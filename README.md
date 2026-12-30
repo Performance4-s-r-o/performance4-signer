@@ -11,7 +11,7 @@ Download: <https://signer.performance4.cz>
 - `web/` – client for websites, npm package `@performance4/signer`
 - `tools/DevHost/` – test page doing a real presign and sign with the code of dotnet-signing-server
 - `tests/`
-- `site/` – the website, `packaging/` – icons for the installers
+- `site/` – the website, `packaging/` – icons and the macOS `Info.plist` for the installers
 
 ## Try it
 
@@ -33,6 +33,9 @@ npm install @performance4/signer    # not published yet; until then copy web/per
 ```
 
 Usage, data format and error codes: [web/README.md](web/README.md).
+
+The installed app starts after sign-in (the settings can turn it off) and a website can start it with `performance4signer://`.
+The link only starts it, the app reads nothing from it.
 
 ## Rules the app enforces
 
@@ -60,7 +63,7 @@ the website offers it and installed apps update to it by themselves, within six 
 ## Not done yet
 
 Signing of the Windows installer, Intel Macs, Safari, websites allowed in advance by IT, sending the certificate
-chain, remote desktop and Citrix (the browser and the app must run on the same computer), USB tokens (untested), starting the app from a website,
+chain, remote desktop and Citrix (the browser and the app must run on the same computer), USB tokens (untested),
 and several users signed in to one Windows server at once: they share 127.0.0.1, so only the first
 one gets the port.
 

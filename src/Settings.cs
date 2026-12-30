@@ -10,6 +10,8 @@ public sealed class Settings
     public string? DefaultCertificate { get; set; }
     /// <summary>"cs", "en" or null for the system language.</summary>
     public string? Language { get; set; }
+    /// <summary>The installed app has already turned on its start after sign-in; from now on only the user changes it.</summary>
+    public bool StartAtLoginDecided { get; set; }
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
     private string _path = "";

@@ -72,9 +72,10 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$KEYCHAIN" > /dev/null
           security list-keychains -d user -s "$KEYCHAIN" login.keychain-db
           xcrun notarytool store-credentials signer --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$KEYCHAIN"
+      - run: sed "s/__VERSION__/${GITHUB_REF_NAME#v}/" packaging/Info.plist > Info.plist
       - run: >
           vpk pack -u Performance4Signer -v "${GITHUB_REF_NAME#v}" -r osx-arm64 -p app -e Performance4Signer
-          --packTitle "Performance4 Signer" --packAuthors "Performance4 s.r.o." --bundleId cz.performance4.signer
+          --packTitle "Performance4 Signer" --packAuthors "Performance4 s.r.o." --plist Info.plist
           -i packaging/icon.icns --noInst --signAppIdentity "$IDENTITY" --notaryProfile signer --keychain "$KEYCHAIN" -o out
       - name: Disk image
         run: |

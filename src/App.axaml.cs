@@ -52,13 +52,20 @@ public sealed class App : Application
             _status = "PortTaken";
         }
         UpdateMenu();
-        // A tray icon alone does not tell a new user that the app runs and what to set.
-        if (!File.Exists(Settings.DefaultPath))
+        // Websites find the app only while it runs. Not from the disk image or the source code: that place does not last.
+        var firstStart = Updates.IsInstalled && !_settings.StartAtLoginDecided;
+        if (firstStart)
         {
-            try { _settings.Update(_ => { }); }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-            ShowSettings();
+            try
+            {
+                // Saved first: with settings that cannot be read or saved, it must not turn on again what the user turned off.
+                _settings.Update(s => s.StartAtLoginDecided = true);
+                Autostart.Set(true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
         }
+        // A tray icon alone does not tell a new user that the app runs and what to set.
+        if (firstStart || !File.Exists(Settings.DefaultPath)) ShowSettings();
         await Updates.RunAsync(() => _server.IsBusy || _settingsWindow is not null, () => desktop.Shutdown());
     }
 

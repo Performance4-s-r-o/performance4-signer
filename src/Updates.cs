@@ -13,16 +13,19 @@ public static class Updates
     /// <summary>The updater has just started the app, after a failed update too: do not try again at once, or it never stops.</summary>
     public static bool JustRestarted { get; set; }
 
+    /// <summary>Not started from the source code, copied by hand or opened straight from the disk image.</summary>
+    public static bool IsInstalled => new UpdateManager(new SimpleWebSource(Feed)).IsInstalled
+        && (!OperatingSystem.IsMacOS() || Environment.ProcessPath!.Contains("/Applications/"));
+
     public static async Task RunAsync(Func<bool> isBusy, Action quit)
     {
+        if (!IsInstalled) return;
         if (JustRestarted) await Task.Delay(Interval);
         while (true)
         {
             try
             {
                 var manager = new UpdateManager(new SimpleWebSource(Feed));
-                // Started from the source code or copied by hand.
-                if (!manager.IsInstalled) return;
                 if (await manager.CheckForUpdatesAsync() is { } update)
                 {
                     await manager.DownloadUpdatesAsync(update);
